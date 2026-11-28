@@ -1,7 +1,7 @@
 try:
     from reportlab.pdfgen import canvas
     from reportlab.lib.pagesizes import A4
-except ImportError:          # reportlab is not installed
+except ImportError:          
     canvas = None
 
 # Product catalogue (dictionary): name -> price in Rs.
@@ -19,7 +19,7 @@ CATALOGUE = {
 }
 
 GST_RATE = 0.05          # 5% of the subtotal
-BILL_FILE = "bill.pdf"   # file the final bill is saved to (PDF now)
+BILL_FILE = "bill.pdf"   # file the final bill is saved to PDF
 
 
 def find_product(name):
