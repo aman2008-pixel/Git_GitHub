@@ -1,12 +1,25 @@
+try:
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.pagesizes import A4
+except ImportError:          # reportlab is not installed
+    canvas = None
+
 # Product catalogue (dictionary): name -> price in Rs.
 CATALOGUE = {
     "Rice": 50,
     "Sugar": 40,
     "Oil": 120,
+    "Atta": 45,
+    "Dal": 90,
+    "Salt": 20,
+    "Tea": 150,
+    "Milk": 30,
+    "Biscuits": 10,
+    "Butter": 55,
 }
 
-GST_RATE = 0.05          # 5% of subtotal
-BILL_FILE = "bill.txt"   # file the final bill is saved to
+GST_RATE = 0.05          # 5% of the subtotal
+BILL_FILE = "bill.pdf"   # file the final bill is saved to (PDF now)
 
 
 def find_product(name):
@@ -79,8 +92,28 @@ def build_bill_text(bill, customer):
     return "\n".join(out)
 
 
+def save_bill_pdf(text, filename):
+    """Write the bill text into a PDF file. Returns True if saved."""
+    if canvas is None:
+        print("PDF library not found. Install it with:  pip install reportlab")
+        return False
+    try:
+        pdf = canvas.Canvas(filename, pagesize=A4)
+        width, height = A4
+        pdf.setFont("Courier", 11)          # fixed-width font keeps columns aligned
+        y = height - 80
+        for text_line in text.split("\n"):
+            pdf.drawString(72, y, text_line)
+            y -= 16                          # move down for the next line
+        pdf.save()
+    except OSError as err:                   # e.g. the PDF is open in another program
+        print(f"Could not save bill: {err}")
+        return False
+    return True
+
+
 def generate_bill(bill, customer):
-    """Print the final bill, show totals and save it to bill.txt."""
+    """Print the final bill, show totals and save it as a PDF."""
     if not bill:
         print("Cannot generate bill: no items added.")
         return False
@@ -94,13 +127,9 @@ def generate_bill(bill, customer):
     text = build_bill_text(bill, customer)
     print(text)
 
-    try:
-        with open(BILL_FILE, "w") as f:
-            f.write(text + "\n")
-        print(f"\nBill saved to {BILL_FILE}")
-    except OSError as err:
-        print(f"Could not save bill: {err}")
+    if not save_bill_pdf(text, BILL_FILE):
         return False
+    print(f"\nBill saved to {BILL_FILE}")
     return True
 
 
