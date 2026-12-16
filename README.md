@@ -42,4 +42,4 @@ Menu options:
 | `one.py` | The complete solution |
 | `README.md` | Project overview and how to run |
 | `Summary.md` | How it was implemented, screenshots and test cases |
-| `bill.txt` | Output file created when a bill is generated |
+| `bill.pdf` | Output file created when a bill is generated |
