@@ -4,7 +4,7 @@
 
 Develop a console billing system for a small shop where the cashier adds products with quantities for a customer and generates a bill with subtotal, GST and grand total. The bill is saved to a file.
 
-Products: Rice Rs.50, Sugar Rs.40, Oil Rs.120. GST is 5% of the subtotal. The bill is saved to `bill.txt`.
+Products: Rice Rs.50, Sugar Rs.40, Oil Rs.120. GST is 5% of the subtotal. The bill is saved to `bill.pdf`.
 
 ## How It Is Implemented
 
