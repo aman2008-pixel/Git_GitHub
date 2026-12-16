@@ -1,7 +1,7 @@
 # Simple Billing System (PS No. 34)
 
 A console billing system for a small shop, written in Python 3.
-The cashier adds products with quantities for a customer, and the program generates a bill with subtotal, GST and grand total. The final bill is saved to `bill.txt`.
+The cashier adds products with quantities for a customer, and the program generates a bill with subtotal, GST and grand total. The final bill is saved to `bill.pdf`.
 
 **University:** Rungta International Skills University
 **School:** School of Computer Science and Engineering
@@ -14,7 +14,7 @@ The cashier adds products with quantities for a customer, and the program genera
 - Functions to add an item, view the bill and generate the final bill
 - Subtotal, GST (5% of subtotal) and grand total calculation
 - Validation of product name and quantity
-- Neatly formatted bill, saved to `bill.txt`
+- Neatly formatted bill, saved to `bill.pdf`
 
 ## Concepts Used
 
